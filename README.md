@@ -28,7 +28,8 @@ Any static host works: GitHub Pages (Settings → Pages → deploy from `main`, 
 
 ## Before going live
 
-- **Lead capture:** the Book a demo modal submits to Netlify Forms (form name `demo`). In the Netlify site, turn on form detection (Forms → Enable form detection) and add an email notification to hello@mastermanagement.africa, or submissions are stored but nobody is told. If the submit fails, the modal offers the visitor's email app instead. The contact form still opens the visitor's email app.
+- **Lead capture:** the Book a demo modal submits to Netlify Forms (form name `demo`). In the Netlify site, turn on form detection (Forms → Enable form detection) and add an email notification to hello@mastermanagement.africa, or submissions are stored but nobody is told. If the submit fails, the modal offers the visitor's email app instead. The contact form still opens the visitor's email app, and tells the visitor so.
+- **Small screens:** below 1100px the section links move into the menu button in the nav. The Try Manje panel opens by itself only on screens wider than 720px.
 - **Login links:** Owner, Tenant, Property Manager and Service Provider Login open the demo sign-in at `https://app.mastermanagement.africa/sign-in?as=owner` (`tenant`, `agent`, `provider`).
 - **Placeholders:** the CSOS statistics need a source line, and the Privacy and Terms links need pages.
 - **Font:** the design system names Gordita first. The site falls back to Plus Jakarta Sans unless Gordita is licensed and added.

@@ -12,22 +12,72 @@
     return el ? el.value.trim() : '';
   }
 
-  // Login menu
-  var toggle = document.getElementById('login-toggle');
-  var menu = document.getElementById('login-menu');
-  function setMenu(open) {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  // Required fields: mark what is missing next to the field and move focus to the first problem
+  function validate(form, rules) {
+    var firstBad = null;
+    rules.forEach(function (rule) {
+      var input = form.elements[rule[0]];
+      var value = input.value.trim();
+      var ok = rule[0] === 'email' ? /^\S+@\S+\.\S+$/.test(value) : value !== '';
+      var errId = input.id + '-error';
+      var err = document.getElementById(errId);
+      if (ok) {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        if (err) err.remove();
+        return;
+      }
+      if (!err) {
+        err = document.createElement('p');
+        err.id = errId;
+        err.className = 'field-error';
+        input.parentNode.appendChild(err);
+      }
+      err.textContent = rule[1];
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', errId);
+      if (!firstBad) firstBad = input;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
   }
-  toggle.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setMenu(menu.hidden);
-  });
-  menu.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setMenu(false);
+
+  function clearErrors(form) {
+    form.querySelectorAll('.field-error').forEach(function (e) { e.remove(); });
+    form.querySelectorAll('[aria-invalid]').forEach(function (e) {
+      e.removeAttribute('aria-invalid');
+      e.removeAttribute('aria-describedby');
+    });
+  }
+
+  // Nav dropdowns: the login menu, and the section menu shown on narrower screens. One open at a time.
+  var menus = [
+    { toggle: document.getElementById('login-toggle'), menu: document.getElementById('login-menu') },
+    { toggle: document.getElementById('nav-toggle'), menu: document.getElementById('nav-menu') }
+  ];
+  function setOne(m, open) {
+    m.menu.hidden = !open;
+    m.toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function setMenu(open) {
+    // Kept for callers that only need everything closed
+    menus.forEach(function (m) { setOne(m, false); });
+  }
+  menus.forEach(function (m) {
+    m.toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = m.menu.hidden;
+      setMenu(false);
+      setOne(m, open);
+    });
+    m.menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOne(m, false);
+    });
   });
   document.addEventListener('click', function (e) {
-    if (!menu.hidden && !menu.contains(e.target)) setMenu(false);
+    menus.forEach(function (m) {
+      if (!m.menu.hidden && !m.menu.contains(e.target)) setOne(m, false);
+    });
   });
 
   // Book a demo modal
@@ -42,9 +92,11 @@
     demoForm.hidden = false;
     demoDone.hidden = true;
     demoError.hidden = true;
+    clearErrors(demoForm);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    var first = demoForm.querySelector('input');
+    // The form's first inputs are hidden (form name and honeypot), so name the visible one
+    var first = demoForm.elements.name;
     if (first) first.focus();
   }
 
@@ -62,6 +114,18 @@
   });
   modal.querySelector('[data-demo-backdrop]').addEventListener('click', function (e) {
     if (e.target === e.currentTarget) closeDemo();
+  });
+  // Keep Tab inside the dialog while it is open
+  modal.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var focusable = Array.prototype.filter.call(
+      modal.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]), textarea'),
+      function (n) { return n.offsetParent !== null; }
+    );
+    if (!focusable.length) return;
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   // Submissions go to Netlify Forms, which emails them on. If that fails, offer the email route instead.
@@ -95,10 +159,7 @@
   demoForm.addEventListener('submit', function (e) {
     e.preventDefault();
     demoError.hidden = true;
-    if (!val(demoForm, 'name') || !/^\S+@\S+\.\S+$/.test(val(demoForm, 'email'))) {
-      showDemoError('Please add your name and a valid work email.', false);
-      return;
-    }
+    if (!validate(demoForm, [['name', 'Add your name.'], ['email', 'Add a valid work email.']])) return;
     demoSubmit.disabled = true;
     demoSubmit.textContent = 'Sending…';
     fetch('/', {
@@ -110,6 +171,7 @@
       demoForm.reset();
       demoForm.hidden = true;
       demoDone.hidden = false;
+      document.getElementById('demo-done-title').focus();
     }).catch(function () {
       showDemoError('Your request didn’t send.', true);
     }).then(function () {
@@ -121,7 +183,9 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!modal.hidden) closeDemo();
-    else if (!menu.hidden) { setMenu(false); toggle.focus(); }
+    else menus.forEach(function (m) {
+      if (!m.menu.hidden) { setOne(m, false); m.toggle.focus(); }
+    });
   });
 
   // FAQ accordion: one open at a time
@@ -146,8 +210,14 @@
 
   // Contact form
   var contact = document.getElementById('contact-form');
+  var contactStatus = document.getElementById('contact-status');
   contact.addEventListener('submit', function (e) {
     e.preventDefault();
+    contactStatus.hidden = true;
+    if (!validate(contact, [['name', 'Add your name.'], ['email', 'Add a valid work email.'], ['msg', 'Tell us how we can help.']])) return;
+    // The form hands over to the visitor's email app, so say so: nothing has been sent until they press send there.
+    contactStatus.textContent = 'Your email app should now be open with your message ready to send. If nothing opened, email us at ' + LEAD_EMAIL + '.';
+    contactStatus.hidden = false;
     window.location.href = mailto('Website enquiry' + (val(contact, 'company') ? ': ' + val(contact, 'company') : ''), [
       ['Name', val(contact, 'name')],
       ['Company', val(contact, 'company')],
@@ -241,9 +311,12 @@
     manjeLauncher.focus();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !manjePanel.hidden) { setManje(false, true); manjeLauncher.focus(); }
+    // Escape closes the panel only when the visitor is in it, not when they are closing the demo dialog or a menu
+    if (e.key === 'Escape' && !manjePanel.hidden && manjePanel.contains(document.activeElement)) { setManje(false, true); manjeLauncher.focus(); }
   });
   var manjeClosed = false;
   try { manjeClosed = localStorage.getItem(MANJE_KEY) === '1'; } catch (err) { /* storage blocked */ }
-  if (!manjeClosed) setTimeout(function () { if (manjePanel.hidden) setManje(true, false); }, 1500);
+  // On small screens the panel would cover the hero, so it waits behind the launcher there
+  var roomForPanel = window.matchMedia('(min-width: 721px)').matches;
+  if (!manjeClosed && roomForPanel) setTimeout(function () { if (manjePanel.hidden && modal.hidden) setManje(true, false); }, 1500);
 })();
