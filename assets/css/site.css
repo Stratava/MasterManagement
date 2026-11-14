@@ -223,3 +223,38 @@ main:focus { outline: none; }
   .mm-btn, .mm-faq-icon { transition: none; }
   .mm-btn:hover { transform: none; }
 }
+
+/* Link buttons keep their own text colour on hover (the page link hover colour made some unreadable) */
+a.mm-btn-primary:hover { color: var(--on-action); }
+a.mm-btn-secondary:hover, a.mm-btn-ghost:hover { color: var(--ink); }
+a.mm-btn-butter:hover { color: var(--deep-teal); }
+
+/* Calculator: plan picker, and complexity greyed out on Standard */
+.price-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.price-levels:disabled { opacity: .45; }
+.price-levels:disabled label { cursor: not-allowed; }
+.field input:disabled { opacity: .45; cursor: not-allowed; }
+.price-founders[hidden] { display: none; }
+
+/* Privacy, terms and not-found pages */
+.legal { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; box-sizing: border-box; font: 400 16px/26px var(--font-sans); color: var(--ink); }
+.legal h1 { margin: 16px 0 8px; font: 600 48px/54px var(--font-sans); letter-spacing: -0.03em; text-wrap: balance; }
+.legal h2 { margin: 40px 0 8px; font: 600 22px/28px var(--font-sans); letter-spacing: -0.01em; }
+.legal p, .legal ul { margin: 0 0 12px; }
+.legal ul { padding-left: 22px; }
+.legal li { margin-bottom: 6px; }
+.legal .legal-meta { color: var(--ink-muted); font-size: 14px; }
+.legal-nav { max-width: 1232px; margin: 16px auto 0; padding: 0 16px; box-sizing: border-box; }
+.legal-nav > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface-raised); border-radius: 24px; padding: 10px 10px 10px 16px; box-shadow: var(--shadow-float); }
+.legal-foot { max-width: 760px; margin: 0 auto; padding: 24px; box-sizing: border-box; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font: 400 14px/22px var(--font-sans); color: var(--ink-muted); }
+@media (max-width: 720px) { .legal { padding: 40px 16px 64px; } .legal h1 { font-size: 34px; line-height: 40px; } }
+
+/* Phones: the nav holds the logo, Log in and the menu button, so Log in drops its icons to fit */
+@media (max-width: 520px) {
+  .login-toggle .mm-icon { display: none; }
+  .login-toggle { padding: 10px 12px; }
+  .mm-lockup-badge { font-size: 14px !important; padding: 8px 10px; gap: 8px; }
+}
+@media (max-width: 360px) {
+  .nav-bar .mm-lockup-badge span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

@@ -6,8 +6,8 @@
 <title>Master Management · Service-as-a-Software for Managing Agents</title>
 <meta name="description" content="Master Management is an AI-native platform for Managing Agents of South African sectional title schemes. AI prepares the work; your portfolio managers approve every action.">
 <meta name="theme-color" content="#004052">
-<link rel="icon" type="image/png" href="assets/img/mm-mark-on-deep-teal.png">
-<link rel="apple-touch-icon" href="assets/img/mm-mark-on-deep-teal.png">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:title" content="Master Management · Service-as-a-Software for Managing Agents">
 <meta property="og:description" content="AI prepares the work across every scheme. Your portfolio managers approve every action.">
 <meta property="og:type" content="website">
@@ -15,8 +15,11 @@
 <meta property="og:image" content="https://www.mastermanagement.africa/assets/img/mm-mark-on-deep-teal.png">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://www.mastermanagement.africa/">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<noscript><style>.mm-faq-a[hidden] { display: block; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +38,7 @@
       </ul>
       <div class="nav-actions">
         <button type="button" class="login-toggle" aria-haspopup="true" aria-expanded="false" id="login-toggle" aria-controls="login-menu"><i class="mm-icon ph-light ph-sign-in mm-icon-md" aria-hidden="true"></i>Log in<i class="mm-icon ph ph-caret-down mm-icon-sm" aria-hidden="true"></i></button>
-        <span class="nav-demo"><button type="button" class="mm-btn mm-btn-primary" data-open-demo>Book a demo</button></span>
+        <span class="nav-demo"><a class="mm-btn mm-btn-primary" href="#contact" data-open-demo>Book a demo</a></span>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button>
           <ul id="nav-menu" class="login-menu nav-menu" hidden aria-label="Page sections">
             <li><a href="#platform">Platform</a></li>
@@ -43,7 +46,7 @@
             <li><a href="#providers">Service providers</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li class="nav-menu-cta"><button type="button" class="mm-btn mm-btn-primary" data-open-demo>Book a demo</button></li>
+            <li class="nav-menu-cta"><a class="mm-btn mm-btn-primary" href="#contact" data-open-demo>Book a demo</a></li>
           </ul>
 
           <ul id="login-menu" class="login-menu" hidden aria-label="Log in as">
@@ -67,7 +70,7 @@
         <h1 id="hero-title" class="hero-h1" style="margin: 0; font-weight: 600; letter-spacing: -0.04em; color: var(--on-deep); text-wrap: balance;">Service-as-a-Software <span style="color: var(--mint);">for Managing Agents.</span></h1>
         <p style="margin: 0; max-width: 34em; font: 400 20px/30px var(--font-sans); color: var(--mint);">Win schemes on visible service, and handle more of them per portfolio manager. Master Management prepares the work across every scheme. Your portfolio managers approve every action.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
-          <button type="button" class="mm-btn mm-btn-butter mm-btn-lg" data-open-demo>Book a demo</button>
+          <a class="mm-btn mm-btn-butter mm-btn-lg" href="#contact" data-open-demo>Book a demo</a>
           <a class="mm-btn mm-btn-secondary mm-btn-lg" href="#how">See how it works</a>
         </div>
       </div>
@@ -105,15 +108,15 @@
         <p style="margin: 4px 0 0; font: 400 20px/30px var(--font-sans); color: var(--ink-muted);">Portfolio managers chase contractors, answer the same questions and assemble compliance evidence by hand. Owners and tenants can’t see what’s happening, so they ask, and the inbox grows.</p>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-        <div class="mm-stat mm-stat-deep"><div class="mm-stat-value">30k+</div><div class="mm-stat-label">Unregistered CSOS schemes</div></div>
-        <div class="mm-stat mm-stat-teal"><div class="mm-stat-value">16k+</div><div class="mm-stat-label">Disputes lodged with CSOS</div></div>
+        <div class="mm-stat mm-stat-deep"><div class="mm-stat-value">30k+</div><div class="mm-stat-label">Schemes estimated to be unregistered with CSOS</div></div>
+        <div class="mm-stat mm-stat-teal"><div class="mm-stat-value">16k+</div><div class="mm-stat-label">Disputes lodged with CSOS in 2024/25</div></div>
         <div style="display: flex; flex-direction: column; justify-content: center; gap: 0; background: var(--surface-raised); border-radius: 16px; padding: 8px 24px; box-shadow: var(--shadow-card);">
           <div style="display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font: 600 16px/24px var(--font-sans);"><i class="mm-icon ph-light ph-chat-circle mm-icon-lg" aria-hidden="true"></i>Requests arrive on every channel</div>
           <div style="display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font: 600 16px/24px var(--font-sans);"><i class="mm-icon ph-light ph-file-text mm-icon-lg" aria-hidden="true"></i>Compliance lives in spreadsheets</div>
           <div style="display: flex; gap: 12px; align-items: center; padding: 14px 0; font: 600 16px/24px var(--font-sans);"><i class="mm-icon ph-light ph-scales mm-icon-lg" aria-hidden="true"></i>Disputes escalate without a record</div>
         </div>
       </div>
-      <p style="margin: -24px 0 0; font: italic 400 14px/22px var(--font-sans); color: var(--blue);">Source: [CSOS annual report and year to cite]</p>
+      <p style="margin: -24px 0 0; font: 400 14px/22px var(--font-sans); color: var(--ink-muted);">Sources: CSOS Annual Report 2024/25, which records 16,791 new dispute applications and 37,613 registered schemes at 31 March 2025. The unregistered figure is an estimate, set against the roughly 70,000 community schemes thought to exist in South Africa.</p>
     </div>
   </section>
 
@@ -124,11 +127,11 @@
         <span class="mm-tag mm-tag-neutral"><span class="mm-tag-dot" aria-hidden="true"></span>Who it serves</span>
         <h2 id="who-title" class="mm-sh-title" style="margin: 0;">Built for Managing Agent teams first. <span class="mm-muted">Valuable to everyone in the scheme.</span></h2>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px;">
         <article class="mm-nc mm-nc-deep">
           <div style="display: flex; justify-content: space-between; align-items: flex-start;"><span class="mm-nc-num">01</span><span style="color: var(--teal-text);"><i class="mm-icon ph-light ph-briefcase mm-icon-lg" aria-hidden="true"></i></span></div>
           <h3 class="mm-nc-title">Managing Agents</h3>
-          <p class="mm-nc-body">Win schemes on visible service, and handle more of them per portfolio manager.</p>
+          <p class="mm-nc-body">Give trustees and owners service they can see, while each portfolio manager looks after more schemes.</p>
           <p class="mm-nc-out">Grow your portfolio</p>
         </article>
         <article class="mm-nc mm-nc-green">
@@ -151,7 +154,7 @@
         </article>
         <article class="mm-nc mm-nc-green">
           <div style="display: flex; justify-content: space-between; align-items: flex-start;"><span class="mm-nc-num">05</span><span style="color: var(--teal-text);"><i class="mm-icon ph-light ph-toolbox mm-icon-lg" aria-hidden="true"></i></span></div>
-          <h3 class="mm-nc-title">3rd party service providers</h3>
+          <h3 class="mm-nc-title">Third-party service providers</h3>
           <p class="mm-nc-body">Contractors send updates, photos and invoices on WhatsApp. Conveyancers, accountants and auditors get the figures and evidence they ask for.</p>
           <p class="mm-nc-out">Clear jobs, fewer calls</p>
         </article>
@@ -170,7 +173,7 @@
     <div class="wrap" style="display: flex; flex-direction: column; gap: 48px;">
       <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
         <span class="mm-tag mm-tag-neutral"><span class="mm-tag-dot" aria-hidden="true"></span>The platform</span>
-        <h2 id="platform-title" class="mm-sh-title" style="margin: 0;">Everything a scheme needs. <span class="mm-muted">Available to every Management Company on the platform.</span></h2>
+        <h2 id="platform-title" class="mm-sh-title" style="margin: 0;">Everything a scheme needs. <span class="mm-muted">Available to every Managing Agent on the platform.</span></h2>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
         <article style="background: var(--surface-raised); border-radius: 16px; padding: 32px 24px 24px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 12px;">
@@ -199,7 +202,7 @@
         <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
           <span class="mm-tag mm-tag-teal">Custom functionality</span>
           <h3 style="margin: 4px 0 0; font: 600 28px/34px var(--font-sans); letter-spacing: -0.02em;">Your service edge, owned by you.</h3>
-          <p style="margin: 0; max-width: 46em; font: 400 16px/26px var(--font-sans); color: var(--ink-muted);">Bespoke modules built to your specification and seen only by your Management Company, so the way you serve your schemes stays yours.</p>
+          <p style="margin: 0; max-width: 46em; font: 400 16px/26px var(--font-sans); color: var(--ink-muted);">Bespoke modules built to your specification and seen only by your team, so the way you serve your schemes stays yours.</p>
         </div>
       </div>
     </div>
@@ -238,7 +241,7 @@
         <p style="margin: 0; font: 400 20px/30px var(--font-sans); color: var(--ink-muted);">Contractors, conveyancers, accountants and auditors get what they need from a scheme without chasing anyone for it.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
           <a class="mm-btn mm-btn-primary mm-btn-lg" href="https://app.mastermanagement.africa/sign-in?as=provider">Service Provider Login</a>
-          <a class="mm-btn mm-btn-secondary mm-btn-lg" href="mailto:hello@mastermanagement.africa?subject=Service%20provider%20registration">Register as a provider</a>
+          <a class="mm-btn mm-btn-secondary mm-btn-lg" href="#contact" data-topic="Service provider registration">Register as a provider</a>
         </div>
       </div>
       <div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px;">
@@ -284,14 +287,15 @@
             <li>Core platform: portfolio, approvals, cases, arrears, meetings, levies, records and owner portal</li>
             <li>Managing director dashboard</li>
             <li>Works with your accounting software</li>
-            <li>Email and online logging</li>
-            <li>Rules-based, by email and online</li>
+            <li>Requests logged by email and online</li>
+            <li>Rules-based request handling, by email and online</li>
             <li>Email support</li>
           </ul>
+          <a class="mm-btn mm-btn-secondary" href="#contact" data-open-demo style="align-self: flex-start; margin-top: auto;">Book a demo</a>
         </div>
         <div class="mm-tier mm-tier-featured" data-theme="dark">
-          <span class="mm-tier-label">Recommended</span>
-          <h3 class="mm-tier-name">Plus</h3>
+          <span class="mm-tier-label">Plus · Recommended</span>
+          <h3 class="mm-tier-name">Let AI prepare the work</h3>
           <div class="mm-tier-rate">From R1,500 <small>per scheme per month</small></div>
           <ul class="price-list">
             <li>Everything in Standard</li>
@@ -312,6 +316,7 @@
             <li><strong>Finance insights:</strong> good accounting practice, checked against your books</li>
             <li>Optional on any tier, priced by number of units</li>
           </ul>
+          <a class="mm-btn mm-btn-secondary" href="#price-ref" style="align-self: flex-start; margin-top: auto;">See module prices</a>
         </div>
       </div>
 
@@ -319,20 +324,25 @@
         <div class="price-calc-inputs">
           <div>
             <h3 id="calc-title" class="mm-tier-name" style="margin: 0;">Work out the price of a scheme</h3>
-            <p style="margin: 8px 0 0; font: 400 15px/24px var(--font-sans); color: var(--ink-muted);">You pay for the complexity you manage. Enter the floor area, pick a complexity level, and see how the price changes. It starts filled in with an example 161-unit estate.</p>
+            <p style="margin: 8px 0 0; font: 400 15px/24px var(--font-sans); color: var(--ink-muted);">You pay for the complexity you manage. Choose a plan, enter the floor area, pick a complexity level, and see how the price changes. It starts filled in with an example 161-unit estate.</p>
           </div>
+          <fieldset class="price-levels price-plan">
+            <legend>Plan</legend>
+            <label><input type="radio" name="p-plan" value="standard"> Standard, free</label>
+            <label><input type="radio" name="p-plan" value="plus" checked> Plus</label>
+          </fieldset>
           <div class="price-fields">
             <div class="field"><label for="p-sqm">Total section floor area (sqm)</label><input id="p-sqm" type="number" min="0" step="1" inputmode="numeric" value="13685"></div>
             <div class="field"><label for="p-units">Number of units</label><input id="p-units" type="number" min="1" step="1" inputmode="numeric" value="161"></div>
           </div>
-          <fieldset class="price-levels">
+          <fieldset class="price-levels" id="p-levels">
             <legend>Complexity</legend>
             <label><input type="radio" name="p-level" value="0"> Low</label>
             <label><input type="radio" name="p-level" value="1" checked> Moderate</label>
             <label><input type="radio" name="p-level" value="2"> High</label>
             <label><input type="radio" name="p-level" value="3"> Very high</label>
           </fieldset>
-          <p class="price-foot" style="margin: 0;">Not sure which level fits? We work with you during onboarding to determine the complexity and needs of your complex, and confirm your price before you commit.</p>
+          <p class="price-foot" style="margin: 0;">Not sure which level fits? We work with you during onboarding to determine the complexity and needs of your scheme, and confirm your price before you commit.</p>
           <fieldset class="price-mods">
             <legend>Premium modules</legend>
             <label><input type="checkbox" id="p-m0" data-module="0" checked> Findings (Insight to Fix)</label>
@@ -344,22 +354,22 @@
         <div class="price-calc-result" data-theme="dark">
           <span class="price-eyebrow">Your scheme</span>
           <div id="r-tier" class="price-tier">Moderate complexity</div>
-          <div class="price-line"><span>Plus <span id="r-rate">R0.25</span> per sqm</span><span id="r-plus">R3,421</span></div>
+          <div class="price-line"><span id="r-plus-label">Plus at R0.25 per sqm</span><span id="r-plus">R3,421</span></div>
           <div class="price-line" id="r-mods-row"><span>Premium modules</span><span id="r-mods">R2,650</span></div>
           <div class="price-total" aria-live="polite" aria-atomic="true"><span id="r-monthly">R6,071</span><small>per month, excl. VAT</small></div>
           <div class="price-line"><span>Per unit</span><span id="r-unit">R37.71</span></div>
           <p id="r-note" class="price-sub" hidden></p>
-          <div class="price-founders">
+          <div class="price-founders" id="r-founders">
             <span class="price-eyebrow">Founders programme</span>
             <div class="price-line"><span>Full year at the monthly rate</span><span id="r-year">R72,852</span></div>
             <div class="price-line"><span>Less 15% for paying upfront</span><span id="r-off">&minus;R10,928</span></div>
             <div class="price-total price-total-sm"><span id="r-upfront">R61,924</span><small>paid upfront for the year, about <span id="r-permonth">R5,160</span> a month, plus priority servicing</small></div>
           </div>
-          <button type="button" class="mm-btn mm-btn-primary" id="r-quote" data-open-demo>Get a quote for this scheme</button>
+          <a class="mm-btn mm-btn-primary" id="r-quote" href="#contact" data-open-demo>Get a quote for this scheme</a>
         </div>
       </div>
 
-      <div class="price-ref">
+      <div id="price-ref" class="price-ref">
         <div>
           <h3 class="mm-tier-name" style="margin: 0 0 12px;">Premium modules, per scheme per month</h3>
           <table class="price-table">
@@ -395,7 +405,7 @@
         <span class="mm-tag mm-tag-neutral"><span class="mm-tag-dot" aria-hidden="true"></span>Questions</span>
         <h2 id="faq-title" class="mm-sh-title" style="margin: 0;">What Managing Agents ask. <span class="mm-muted">Answered plainly.</span></h2>
       </div>
-      <div class="mm-faq" data-faq><div class="mm-faq-item mm-faq-open"><button type="button" class="mm-faq-q" aria-expanded="true" aria-controls="mm-faq-0"><span>Does the AI make decisions on our behalf?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-0">No. The AI prepares the work, and nothing goes ahead until a named, authorised person approves it.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-1"><span>How do owners and tenants reach us?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-1" hidden>On WhatsApp, by email or on the scheme portal, whichever suits them. Replies come back on the same channel.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-2"><span>Which schemes can we run on Master Management?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-2" hidden>Sectional title schemes governed by trustees with a managing agent, or by an EMA, from mid-size schemes upwards. Homeowners’ associations are planned for a later phase.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-3"><span>Who owns the scheme’s data?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-3" hidden>The scheme does. If a scheme leaves, its records go with it in a readable report and a standard export.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-4"><span>Does it work with our accounting system?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-4" hidden>Yes. Master Management connects to your existing accounting system.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-5"><span>How does pricing work?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-5" hidden>Standard is free. Plus is a monthly fee per scheme, based on the scheme’s floor area and how complex it is to manage, from R1,500 excl. VAT. Premium modules are optional and priced by number of units. Use the calculator in the pricing section to see how the price changes with complexity. During onboarding we work with you to determine the complexity and needs of each complex, and confirm the price.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-6"><span>Do you offer an evaluation or demo of the system?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-6" hidden>Yes. Book a demo and we’ll walk you through the system with sample schemes, or scan the QR code to try our WhatsApp assistant, Manje, yourself. To explore it yourself, email us and we’ll provide you with demo access.</p></div></div>
+      <div class="mm-faq" data-faq><div class="mm-faq-item mm-faq-open"><button type="button" class="mm-faq-q" aria-expanded="true" aria-controls="mm-faq-0"><span>Does the AI make decisions on our behalf?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-0">No. The AI prepares the work, and nothing goes ahead until a named, authorised person approves it.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-1"><span>How do owners and tenants reach us?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-1" hidden>On WhatsApp, by email or on the scheme portal, whichever suits them. Replies come back on the same channel.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-2"><span>Which schemes can we run on Master Management?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-2" hidden>Sectional title schemes governed by trustees with a managing agent, or by an EMA, from mid-size schemes upwards. Homeowners’ associations are planned for a later phase.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-3"><span>Who owns the scheme’s data?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-3" hidden>The scheme does. If a scheme leaves, its records go with it in a readable report and a standard export.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-4"><span>Does it work with our accounting system?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-4" hidden>Yes. Master Management connects to your existing accounting system.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-5"><span>How does pricing work?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-5" hidden>Standard is free. Plus is a monthly fee per scheme, based on the scheme’s floor area and how complex it is to manage, from R1,500 excl. VAT. Premium modules are optional and priced by number of units. Use the calculator in the pricing section to see how the price changes with complexity. During onboarding we work with you to determine the complexity and needs of each scheme, and confirm the price.</p></div><div class="mm-faq-item"><button type="button" class="mm-faq-q" aria-expanded="false" aria-controls="mm-faq-6"><span>Do you offer an evaluation or demo of the system?</span><span class="mm-faq-icon" aria-hidden="true">+</span></button><p class="mm-faq-a" id="mm-faq-6" hidden>Yes. Book a demo and we’ll walk you through the system with sample schemes, or <a href="https://wa.me/27600864460?text=Hi%20Manje" target="_blank" rel="noopener">message our WhatsApp assistant, Manje</a>, to try it yourself. To explore it yourself, email us and we’ll provide you with demo access.</p></div></div>
     </div>
   </section>
 
@@ -406,7 +416,7 @@
         <span class="mm-tag mm-tag-butter"><span class="mm-tag-dot" aria-hidden="true"></span>Founders programme</span>
         <h2 id="cta-title" class="cta-h2" style="margin: 0; font-weight: 600; font-family: var(--font-sans); letter-spacing: -0.035em; color: var(--on-deep); text-wrap: balance;">Join the Founders programme. <span style="color: var(--butter);">15% off.</span></h2>
         <p style="margin: 0; font: 400 20px/30px var(--font-sans); color: var(--mint);">Pay the full year upfront and receive 15% off our pricing, plus priority servicing. One-year contracts, renewable. Open until April 2027.</p>
-        <a class="mm-btn mm-btn-primary mm-btn-lg btn-wrap" href="mailto:hello@mastermanagement.africa?subject=Founders%20programme">Email us to join the Founders programme<span class="mm-arrow" aria-hidden="true">&#8599;</span></a>
+        <a class="mm-btn mm-btn-primary mm-btn-lg btn-wrap" href="#contact" data-topic="Founders programme">Ask to join the Founders programme</a>
       </div>
       <div class="mm-on-deep" style="flex: 1 1 380px; min-width: 0;">
         <div class="mm-step"><span class="mm-step-num" aria-hidden="true">01</span><div><h3 class="mm-step-title">15% off our pricing</h3></div></div>
@@ -431,14 +441,17 @@
           </div>
           <p style="margin: 0; font: 400 14px/22px var(--font-sans); color: var(--ink-muted);">Managing agent support: <a href="mailto:support@mastermanagement.africa">support@mastermanagement.africa</a><br>Owners and tenants: <a href="mailto:hello@mastermanagement.co.za">hello@mastermanagement.co.za</a></p>
         </div>
-        <form id="contact-form" aria-label="Contact form" novalidate style="flex: 1 1 440px; min-width: 0; background: var(--surface-raised); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-card); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-label="Contact form" novalidate style="flex: 1 1 440px; min-width: 0; background: var(--surface-raised); border-radius: 24px; padding: 32px; box-shadow: var(--shadow-card); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field" style="grid-column: 1 / -1;"><label for="c-topic">What is this about?</label><select id="c-topic" name="topic"><option>General enquiry</option><option>Pricing or a quote</option><option>Founders programme</option><option>Service provider registration</option><option>Demo access</option></select></div>
           <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="c-company">Managing Agent or EMA <span class="opt">(optional)</span></label><input id="c-company" name="company" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="c-company">Company <span class="opt">(optional)</span></label><input id="c-company" name="company" type="text" autocomplete="organization"></div>
           <div class="field"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="c-schemes">Schemes under management <span class="opt">(optional)</span></label><input id="c-schemes" name="schemes" type="number" min="1" inputmode="numeric"></div>
           <div class="field" style="grid-column: 1 / -1;"><label for="c-msg">How can we help?</label><textarea id="c-msg" name="msg" rows="4" required></textarea></div>
           <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
-            <p style="margin: 0; font: 400 14px/22px var(--font-sans); color: var(--ink-muted); max-width: 32em;">We use your details only to reply to you, in line with POPIA.</p>
+            <p style="margin: 0; font: 400 14px/22px var(--font-sans); color: var(--ink-muted); max-width: 32em;">We use your details only to reply to you, in line with POPIA. <a href="privacy.html">Privacy notice</a></p>
             <button type="submit" class="mm-btn mm-btn-secondary">Send message</button>
           </div>
           <p id="contact-status" class="form-status" role="status" hidden style="grid-column: 1 / -1;"></p>
@@ -451,8 +464,8 @@
           <a href="https://app.mastermanagement.africa/sign-in?as=tenant" style="color: var(--ink); font-weight: 600;">Tenant Login</a>
           <a href="https://app.mastermanagement.africa/sign-in?as=agent" style="color: var(--ink); font-weight: 600;">Property Manager Login</a>
           <a href="https://app.mastermanagement.africa/sign-in?as=provider" style="color: var(--ink); font-weight: 600;">Service Provider Login</a>
-          <a href="#privacy" style="color: var(--ink);">Privacy and POPIA</a>
-          <a href="#terms" style="color: var(--ink);">Terms</a>
+          <a href="privacy.html" style="color: var(--ink);">Privacy and POPIA</a>
+          <a href="terms.html" style="color: var(--ink);">Terms</a>
         </nav>
       </div>
     </div>
@@ -480,7 +493,7 @@
               <div class="field" style="grid-column: 1 / -1;"><label for="d-msg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="d-msg" name="msg" rows="3"></textarea></div>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
-              <p style="margin: 0; max-width: 26em; font: 400 13px/20px var(--font-sans); color: var(--ink-muted);">Sent to hello@mastermanagement.africa. We use your details only to arrange the demo, in line with POPIA.</p>
+              <p style="margin: 0; max-width: 26em; font: 400 13px/20px var(--font-sans); color: var(--ink-muted);">Sent to hello@mastermanagement.africa. We use your details only to arrange the demo, in line with POPIA. <a href="privacy.html">Privacy notice</a></p>
               <button type="submit" class="mm-btn mm-btn-primary mm-btn-lg">Request demo</button>
             </div>
             <p id="demo-error" class="form-status form-status-error" role="alert" hidden></p>

@@ -1,4 +1,4 @@
-// Master Management site: login menu, Book a demo modal, FAQ accordion and contact form.
+// Master Management site: nav menus, Book a demo modal, FAQ accordion, contact form, pricing calculator and Try Manje.
 (function () {
   var LEAD_EMAIL = 'hello@mastermanagement.africa';
 
@@ -86,7 +86,9 @@
   var demoDone = document.getElementById('demo-done');
   var lastFocus = null;
 
-  function openDemo() {
+  function openDemo(e) {
+    // The triggers are links to the contact form, so the page still works if this script does not run
+    if (e) e.preventDefault();
     lastFocus = document.activeElement;
     setMenu(false);
     demoForm.hidden = false;
@@ -144,16 +146,25 @@
     ]);
   }
 
-  function showDemoError(text, withEmailLink) {
-    demoError.textContent = text;
-    if (withEmailLink) {
-      var a = document.createElement('a');
-      a.href = demoMailto();
-      a.textContent = 'email your request instead';
-      a.style.color = 'var(--teal-text)';
-      demoError.append(' Please try again, or ', a, '.');
-    }
-    demoError.hidden = false;
+  function postForm(form) {
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    });
+  }
+
+  // A failed send keeps what the visitor typed and offers their email app as a way through
+  function showSendError(el, text, href, linkText) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = linkText;
+    el.textContent = text;
+    el.append(' Please try again, or ', a, '.');
+    el.classList.add('form-status-error');
+    el.hidden = false;
   }
 
   demoForm.addEventListener('submit', function (e) {
@@ -162,18 +173,13 @@
     if (!validate(demoForm, [['name', 'Add your name.'], ['email', 'Add a valid work email.']])) return;
     demoSubmit.disabled = true;
     demoSubmit.textContent = 'Sending…';
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(demoForm)).toString()
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+    postForm(demoForm).then(function () {
       demoForm.reset();
       demoForm.hidden = true;
       demoDone.hidden = false;
       document.getElementById('demo-done-title').focus();
     }).catch(function () {
-      showDemoError('Your request didn’t send.', true);
+      showSendError(demoError, 'Your request didn’t send.', demoMailto(), 'email your request instead');
     }).then(function () {
       demoSubmit.disabled = false;
       demoSubmit.textContent = 'Request demo';
@@ -208,25 +214,50 @@
     });
   });
 
-  // Contact form
+  // Contact form: sent through Netlify Forms, like the demo request
   var contact = document.getElementById('contact-form');
   var contactStatus = document.getElementById('contact-status');
-  contact.addEventListener('submit', function (e) {
-    e.preventDefault();
-    contactStatus.hidden = true;
-    if (!validate(contact, [['name', 'Add your name.'], ['email', 'Add a valid work email.'], ['msg', 'Tell us how we can help.']])) return;
-    // The form hands over to the visitor's email app, so say so: nothing has been sent until they press send there.
-    contactStatus.textContent = 'Your email app should now be open with your message ready to send. If nothing opened, email us at ' + LEAD_EMAIL + '.';
-    contactStatus.hidden = false;
-    window.location.href = mailto('Website enquiry' + (val(contact, 'company') ? ': ' + val(contact, 'company') : ''), [
+  var contactSubmit = contact.querySelector('[type="submit"]');
+
+  function contactMailto() {
+    var company = val(contact, 'company');
+    return mailto(val(contact, 'topic') + (company ? ': ' + company : ''), [
       ['Name', val(contact, 'name')],
-      ['Company', val(contact, 'company')],
+      ['Company', company],
       ['Email', val(contact, 'email')],
       ['Schemes under management', val(contact, 'schemes')],
       ['Message', val(contact, 'msg')]
     ]);
+  }
+
+  contact.addEventListener('submit', function (e) {
+    e.preventDefault();
+    contactStatus.hidden = true;
+    if (!validate(contact, [['name', 'Add your name.'], ['email', 'Add a valid work email.'], ['msg', 'Tell us how we can help.']])) return;
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = 'Sending…';
+    postForm(contact).then(function () {
+      contact.reset();
+      contactStatus.classList.remove('form-status-error');
+      contactStatus.textContent = 'Thank you. Your message has reached us and we’ll reply within one working day.';
+      contactStatus.hidden = false;
+    }).catch(function () {
+      showSendError(contactStatus, 'Your message didn’t send.', contactMailto(), 'email us instead');
+    }).then(function () {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = 'Send message';
+    });
   });
-  // Pricing calculator: Plus is floor area x the rate for the chosen complexity (minimum fee applies); modules are priced by unit band
+
+  // Buttons such as "Register as a provider" take the visitor to the contact form with the topic chosen
+  document.querySelectorAll('[data-topic]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      contact.elements.topic.value = link.getAttribute('data-topic');
+      setTimeout(function () { contact.elements.name.focus({ preventScroll: true }); }, 0);
+    });
+  });
+
+  // Pricing calculator: Standard is free; Plus is floor area x the rate for the chosen complexity (minimum fee applies); modules are priced by unit band
   var calcEl = document.getElementById('price-calc');
   if (calcEl) {
     var LEVELS = [
@@ -248,8 +279,11 @@
       var units = Math.max(0, parseInt(el('p-units').value, 10) || 0);
       var picked = calcEl.querySelector('input[name="p-level"]:checked');
       var level = LEVELS[picked ? parseInt(picked.value, 10) : 1];
+      var isPlus = calcEl.querySelector('input[name="p-plan"]:checked').value === 'plus';
+      el('p-levels').disabled = !isPlus;
+      el('p-sqm').disabled = !isPlus;
       var raw = Math.round(sqm * level.rate);
-      var plus = Math.max(raw, MIN_FEE);
+      var plus = isPlus ? Math.max(raw, MIN_FEE) : 0;
       var band = units <= 100 ? 0 : units <= 250 ? 1 : 2;
       var mods = 0, chosen = [];
       calcEl.querySelectorAll('[data-module]').forEach(function (c) {
@@ -260,9 +294,10 @@
       var off = Math.round(year * FOUNDERS_OFF);
       var upfront = year - off;
 
-      el('r-tier').textContent = level.name + ' complexity';
-      el('r-rate').textContent = 'R' + level.rate.toFixed(2);
-      el('r-plus').textContent = fmt(plus);
+      el('r-tier').textContent = isPlus ? level.name + ' complexity' : 'Standard';
+      el('r-plus-label').textContent = isPlus ? 'Plus at R' + level.rate.toFixed(2) + ' per sqm' : 'Standard platform';
+      el('r-plus').textContent = isPlus ? fmt(plus) : 'Free';
+      el('r-founders').hidden = monthly === 0;
       el('r-mods').textContent = fmt(mods);
       el('r-mods-row').hidden = chosen.length === 0;
       el('r-monthly').textContent = fmt(monthly);
@@ -273,14 +308,15 @@
       el('r-permonth').textContent = fmt(upfront / 12);
 
       var notes = [];
-      if (raw < MIN_FEE) notes.push('The minimum fee of ' + fmt(MIN_FEE) + ' per scheme per month applies.');
-      if (level === LEVELS[3]) notes.push('Very high complexity schemes are priced on quote. This is an indication.');
+      if (!isPlus) notes.push(monthly ? 'Standard is free. You pay only for the premium modules you switch on.' : 'Standard is free. Add premium modules or choose Plus to see a price.');
+      if (isPlus && raw < MIN_FEE) notes.push('The minimum fee of ' + fmt(MIN_FEE) + ' per scheme per month applies.');
+      if (isPlus && level === LEVELS[3]) notes.push('Very high complexity schemes are priced on quote. This is an indication.');
       var note = el('r-note');
       note.textContent = notes.join(' ');
       note.hidden = notes.length === 0;
 
-      lastQuote = 'Pricing estimate: ' + sqm + ' sqm, ' + units + ' units, ' + level.name.toLowerCase() + ' complexity. ' +
-        'Plus ' + fmt(plus) + '/month' + (chosen.length ? ', with ' + chosen.join(', ') + ' ' + fmt(mods) + '/month' : '') +
+      lastQuote = 'Pricing estimate: ' + (isPlus ? sqm + ' sqm, ' : '') + units + ' units' + (isPlus ? ', ' + level.name.toLowerCase() + ' complexity. ' : '. ') +
+        (isPlus ? 'Plus ' + fmt(plus) + '/month' : 'Standard, free') + (chosen.length ? ', with ' + chosen.join(', ') + ' ' + fmt(mods) + '/month' : '') +
         ': ' + fmt(monthly) + '/month excl. VAT.';
     }
 

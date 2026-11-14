@@ -1,0 +1,40 @@
+/* Plus Jakarta Sans (SIL Open Font License), variable weight, Latin. Served from this site so no third party is contacted. */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* Phosphor Icons 2.1.1 (MIT), subset to the icons this site uses. To add an icon, re-subset from @phosphor-icons/web and add its rule here. */
+@font-face { font-family: "Phosphor"; src: url("../fonts/phosphor-subset.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: block; }
+.ph { font-family: "Phosphor" !important; speak: never; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.ph.ph-caret-down::before { content: "\e136"; }
+.ph.ph-check::before { content: "\e182"; }
+.ph.ph-whatsapp-logo::before { content: "\e5d0"; }
+.ph.ph-x::before { content: "\e4f6"; }
+@font-face { font-family: "Phosphor-Fill"; src: url("../fonts/phosphor-fill-subset.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: block; }
+.ph-fill { font-family: "Phosphor-Fill" !important; speak: never; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.ph-fill.ph-warning::before { content: "\e4e0"; }
+.ph-fill.ph-whatsapp-logo::before { content: "\e5d0"; }
+@font-face { font-family: "Phosphor-Light"; src: url("../fonts/phosphor-light-subset.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: block; }
+.ph-light { font-family: "Phosphor-Light" !important; speak: never; font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.ph-light.ph-briefcase::before { content: "\e0ee"; }
+.ph-light.ph-buildings::before { content: "\e102"; }
+.ph-light.ph-calendar-blank::before { content: "\e10a"; }
+.ph-light.ph-camera::before { content: "\e10e"; }
+.ph-light.ph-chat-circle::before { content: "\e168"; }
+.ph-light.ph-clipboard-text::before { content: "\e198"; }
+.ph-light.ph-door-open::before { content: "\e7e6"; }
+.ph-light.ph-envelope-simple::before { content: "\e218"; }
+.ph-light.ph-file-text::before { content: "\e23a"; }
+.ph-light.ph-files::before { content: "\e710"; }
+.ph-light.ph-globe-simple::before { content: "\e28e"; }
+.ph-light.ph-house-line::before { content: "\e2c4"; }
+.ph-light.ph-identification-badge::before { content: "\e6f6"; }
+.ph-light.ph-image::before { content: "\e2ca"; }
+.ph-light.ph-link::before { content: "\e2e2"; }
+.ph-light.ph-list-checks::before { content: "\eadc"; }
+.ph-light.ph-puzzle-piece::before { content: "\e596"; }
+.ph-light.ph-scales::before { content: "\e750"; }
+.ph-light.ph-sign-in::before { content: "\e428"; }
+.ph-light.ph-toolbox::before { content: "\eca0"; }
+.ph-light.ph-users-three::before { content: "\e68e"; }
+.ph-light.ph-wallet::before { content: "\e68a"; }
+.ph-light.ph-wrench::before { content: "\e5d4"; }
