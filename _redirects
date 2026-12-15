@@ -1,0 +1,3 @@
+# Strove payment gateway (Paystack) webhook: the gateway account only accepts this URL, so pass it through, unchanged,
+# to the tenant services app, which verifies the x-paystack-signature header on the raw body.
+/api/webhooks/strove  https://tenantservices.mastermanagement.africa/api/webhooks/strove  200!
