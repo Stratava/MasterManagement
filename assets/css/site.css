@@ -59,7 +59,9 @@ html { scroll-behavior: smooth; }
 .login-menu a:focus-visible { outline: 2px solid #077d7e; outline-offset: -2px; }
 .login-menu small { display: block; font: 400 13px/18px var(--font-sans); color: #5c5f58; }
 .login-menu .mm-icon { color: #077d7e; }
-@media (max-width: 1100px) {
+/* Six section links fit on one line from about 1260px; below that they move into the menu. */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1260px) {
   .nav-links { display: none; }
   .nav-bar { grid-template-columns: auto 1fr; }
 }
@@ -182,7 +184,7 @@ main { display: flex; flex-direction: column; gap: 16px; }
 main:focus { outline: none; }
 [id] { scroll-margin-top: 104px; }
 
-/* Nav: link states, and a menu for the section links below 1100px */
+/* Nav: link states, and a menu for the section links below 1260px */
 .nav-links a:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .nav-links a:focus-visible, footer a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .nav-toggle { display: none; width: 44px; height: 44px; flex: none; border: 0; border-radius: 999px; background: transparent; color: #191919; box-shadow: inset 0 0 0 1.5px #8a8d86; place-items: center; cursor: pointer; }
@@ -191,7 +193,7 @@ main:focus { outline: none; }
 .nav-menu { width: 240px; }
 .nav-menu-cta { padding: 8px 4px 4px; }
 .nav-menu-cta .mm-btn { width: 100%; justify-content: center; box-sizing: border-box; }
-@media (max-width: 1100px) { .nav-toggle { display: grid; } }
+@media (max-width: 1260px) { .nav-toggle { display: grid; } }
 @media (min-width: 1101px) { .nav-menu { display: none; } }
 @media (min-width: 521px) { .nav-menu-cta { display: none; } }
 @media (max-width: 520px) { .login-menu { width: min(280px, calc(100vw - 32px)); } }
